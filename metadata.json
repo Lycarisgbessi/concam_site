@@ -1,0 +1,6 @@
+{
+  "name": "Agence CONCAM",
+  "description": "Site web officiel et tableau de bord de l'Agence CONCAM SARL — Communication et Press à Kaloum, Conakry : création graphique, impression, objets publicitaires, signalétique, événementiel et magazine Réussite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

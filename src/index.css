@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --rouge-concam: #B01E23;
+  --rouge-fonce: #7A1A1E;
+  --blanc: #FFFFFF;
+  --anthracite: #1A1A1A;
+  --gris-perle: #F4F3F3;
+  --blanc-70: rgba(255, 255, 255, 0.7);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    color: var(--anthracite);
+    background-color: var(--blanc);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Montserrat", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Subtle horizontal marquee for S7 Confiance strip */
+@keyframes concam-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-concam-marquee {
+  animation: concam-marquee 32s linear infinite;
+}
+
+.animate-concam-marquee:hover {
+  animation-play-state: paused;
+}

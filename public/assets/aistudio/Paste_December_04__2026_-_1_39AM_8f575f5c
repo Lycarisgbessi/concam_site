@@ -1,0 +1,840 @@
+P R O J E T D E S I T E W E B - A G E N C E
+C O N C A M
+CAHIER DES
+CHARGES
+Spécifications fonctionnelles et techniques du
+site web full stack de l'Agence CONCAM : site
+vitrine à effets cinématiques inspiré de
+tesla.com et moo.com, tableau de bord
+d'administration complet, base de données
+PostgreSQL sur Neon et backend serverless.
+CONCAM SARL - Communication et Press
+Kaloum, Conakry - République de Guinée
+D É C E M B R E 2 0 2 6 - V E R S I O N 1 .0
+i
+Sommaire
+1. Contexte, objet et périmètre du projet 2
+1.1. Contexte : l'Agence CONCAM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.2. Objet du présent document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.3. Objectifs du site . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.4. Périmètre fonctionnel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.5. Documents et ressources de référence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2. Analyse des sites de référence et principes design retenus 4
+2.1. Méthodologie d'analyse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2. Enseignements de moo.com (imprimerie en ligne) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.3. Enseignements de tesla.com (effets cinématiques) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.4. Synthèse : principes design retenus pour CONCAM . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3. Identité visuelle du site 5
+3.1. Couleurs officielles CONCAM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.2. Motifs graphiques officiels et règles d'intégration . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.3. Typographies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+3.4. Photographie, vidéos et iconographie . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4. Architecture d'information et arborescence 7
+4.1. Vue d'ensemble . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4.2. Navigation principale et pied de page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4.3. Politique d'URL . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5. Spécifications fonctionnelles du site public 8
+5.1. Page d'accueil . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5.2. Page À propos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+5.3. Pages Services (cœur du site) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+5.4. Page Galerie . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.5. Page Contact . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.6. Éléments transverses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+5.7. Effets et animations (exigence design forte) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+5.8. Points d'insertion d'images et de vidéos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+ii
+6. Spécifications fonctionnelles du tableau de bord 12
+6.1. Principes généraux . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+6.2. Modules attendus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+6.3. Cycle de vie éditorial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+6.4. Notifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+7. Architecture technique full stack 13
+7.1. Vue d'ensemble . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+7.2. Pile technologique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+7.3. Base de données PostgreSQL sur Neon . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+7.4. API serverless : endpoints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+7.5. Médias et stockage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+7.6. Sécurité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+7.7. Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+7.8. Référencement naturel (SEO) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+7.9. Hébergement, environnements et domaine . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+8. Contenus et données à préparer 17
+8.1. Inventaire éditorial . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+8.2. Plan de chargement des contenus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+9. Planning de réalisation et jalons 18
+10. Recette, livrables et exploitation 19
+10.1. Critères de recette . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+10.2. Livrables finaux . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+10.3. Maintenance et évolutions prévues . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+10.4. Coûts d'exploitation et dépendances . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 2
+1. Contexte, objet et périmètre du projet
+1.1. Contexte : l'Agence CONCAM
+L'Agence CONCAM (CONCAM SARL, « Communication et Press ») est une agence de communication
+guinéenne créée en 2010 et installée à Manquepas, dans la commune de Kaloum à Conakry, à environ cinquante
+mètres de la Pharmacie Manquepas. Dirigée par Mme Camara Kadiatou Conté, elle couvre toute la chaîne de
+valeur de la communication : conseil, création graphique, impression numérique et offset, marquage d'objets
+publicitaires, signalétique, dispositifs d'événementiel et édition de presse à travers son magazine « Réussite ».
+Son offre est structurée en sept familles de services regroupant soixante-huit sous-catégories, recensées dans le
+dossier de présentation de décembre 2026 qui sert de base documentaire au présent projet.
+L'agence dispose déjà d'une présence en ligne fragmentée : une page Facebook officielle active
+(facebook.com/Agenceconcam), des adresses électroniques professionnelles et des noms de domaine rattachés à
+son activité de presse. Elle ne dispose en revanche d'aucun site web propre : son catalogue riche, ses réalisations
+et ses coordonnées ne sont pas présentées de manière structurée, durable et professionnelle. Le présent projet
+comble ce manque.
+1.2. Objet du présent document
+Le présent cahier des charges définit, de manière complète et opérationnelle, ce que doit réaliser le prestataire
+chargé de la création du site web de l'Agence CONCAM : la structure et le design du site public, inspirés de
+références design précises (moo.com et tesla.com), les contenus et fonctionnalités de chaque page, le tableau de
+bord d'administration, ainsi que l'architecture technique full stack retenue : interface publique, back-office de
+gestion, base de données PostgreSQL hébergée sur Neon et backend serverless. Il sert de contrat fonctionnel
+entre le commanditaire et le prestataire : toute évolution en cours de projet fera l'objet d'un avenant.
+1.3. Objectifs du site
+1. Présenter professionnellement l'agence, son positionnement « pour une communication bien orchestrée » et
+ses quinze années d'expérience.
+2. Exposer de manière visuelle et détaillée les sept familles de services et leurs soixante-huit sous-catégories,
+avec un accès direct à une demande de devis.
+3. Valoriser les réalisations passées au moyen d'une galerie d'images et de vidéos riche, régulièrement
+alimentée.
+4. Générer des contacts qualifiés : demandes de devis, appels téléphoniques, messages WhatsApp et courriels
+directs.
+5. Donner à l'équipe CONCAM une autonomie totale sur la mise à jour des contenus grâce à un tableau de
+bord d'administration simple.
+1.4. Périmètre fonctionnel
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 3
+Le projet couvre deux applications complémentaires partageant la même base de données. D'une part, le site
+public : cinq pages principales (Accueil, À propos, Services, Galerie, Contact) plus les pages de détail des
+services, avec une exigence de design élevée inspirée des deux sites de référence. D'autre part, le tableau de bord
+d'administration : espace protégé par authentification, permettant de gérer les services, la galerie, la page contact,
+les contenus éditoriaux et la messagerie. Le backend est intégralement serverless et la base de données
+PostgreSQL est hébergée sur Neon.
+Sont explicitement hors périmètre du présent lot : la vente en ligne avec paiement électronique (une demande de
+devis sans transaction est livrée), une application mobile native, une version multilingue complète au lancement
+(la structure technique la rendra possible en évolution), la refonte du logo et de la charte de l'agence, ainsi que la
+production des photos et vidéos professionnelles, qui relève du plan de contenus du chapitre 8.
+5
+Pages principales du site
+public
+68
+Fiches de sous-services
+détaillées
+9
+Modules du tableau de bord
+10
+Semaines de réalisation
+indicatives
+1.5. Documents et ressources de référence
+Le prestataire reçoit et exploite les ressources suivantes, déjà consolidées : le dossier de présentation de l'Agence
+CONCAM (décembre 2026), qui contient la fiche d'identité, le catalogue complet des services et les
+coordonnées officielles ; les neuf visuels de promotion officiels de l'agence, qui définissent l'univers graphique
+(rouge et blanc, motifs triangulaires, ampoule géométrique) et fournissent une première banque d'images
+produits ; la page Facebook officielle pour l'actualité et le ton éditorial ; enfin les deux sites de référence du
+chapitre 2, qui fixent le niveau d'exigence en matière de design, d'effets visuels et de structure. Les textes
+officiels de l'agence (slogans, descriptions de services) font foi et sont repris sans modification.
+Référence Nature Usage dans le projet
+Dossier de présentation CONCAM (déc.
+2026)
+Document PDF Base rédactionnelle et catalogue des services
+9 visuels officiels (c1 à c8, services
+CONCAM)
+Affiches graphiques Charte chromatique, motifs, photos produits
+Page Facebook Agenceconcam Réseau social Actualités, ton éditorial, liens de contact
+moo.com Site de référence
+Navigation par catégories, fiches produits
+détaillées
+tesla.com Site de référence
+Effets cinématiques, parallaxe, heroes pleine
+page
+Tableau 1 : Ressources fournies au prestataire
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 4
+2. Analyse des sites de référence et principes design retenus
+2.1. Méthodologie d'analyse
+Les deux sites imposés comme références ont été étudiés sous l'angle de la structure de page, de la navigation, de
+la hiérarchie visuelle, des médias utilisés et des effets de mouvement. Il convient de noter une contrainte
+méthodologique : ces sites déploient des protections anti-robots et des écrans de sélection régionale qui limitent
+la capture automatique complète ; l'analyse combine donc la capture directe des pages accessibles (porte d'entrée
+géographique de moo.com), l'examen des structures stables et publiquement documentées de ces deux sites, et la
+définition technique des effets visuels (parallaxe, sections cinématiques) établie par la communauté design. Les
+principes retenus ci-dessous portent sur des patterns avérés, reproductibles, et non sur une copie pixel des
+références : le site CONCAM conservera sa propre identité rouge et blanche.
+2.2. Enseignements de moo.com (imprimerie en ligne)
+MOO, imprimeur en ligne britannique, est la référence fonctionnelle du projet : comme CONCAM, il vend de
+l'impression et du marquage. Sa porte d'entrée sélectionne la région pour adapter prix et livraison (capture
+vérifiée), et sa boutique organisée applique quatre patterns directement transposables. Premièrement, une
+navigation entièrement organisée par catégories de produits (cartes de visite, papeterie, flyers, autocollants), avec
+des menus déroulants illustrés qui montrent chaque famille avant le clic. Deuxièmement, des pages catégories en
+grille : chaque produit dispose d'une vignette, d'un nom, d'un raccourci descriptif et d'un appel à l'action clair.
+Troisièmement, des fiches produits exhaustives : options de finition, quantités, formats, photos multiples et
+exemples d'usage, exactement ce que requièrent les soixante-huit sous-services de CONCAM. Quatrièmement,
+des espaces d'inspiration et de gabarits qui transforment le catalogue en source d'idées, appuyés par des preuves
+sociales. Le tout sur un fond clair et aéré qui met les visuels produits au premier plan.
+2.3. Enseignements de tesla.com (effets cinématiques)
+Tesla est la référence émotionnelle du projet : c'est le site cité par le commanditaire pour ses effets de parallaxe.
+Sa page d'accueil est une suite de sections pleine page (100 % de la largeur et de la hauteur de l'écran), une par
+produit, chacune composée d'une photographie ou d'une vidéo en arrière-plan, d'un titre en très grande taille
+centré, d'un sous-titre court et de deux boutons d'action. Au défilement, les couches d'arrière-plan bougent plus
+lentement que le premier plan (effet de parallaxe), ce qui donne une sensation de profondeur et de cinématique ;
+certaines sections révèlent leurs éléments par fondu et translation au fur et à mesure du scroll. La densité de texte
+est minimale : une phrase par section suffit, l'image porte le message. Le menu principal est volontairement
+réduit et s'ouvre en panneau plein écran, ce qui garde le header épuré. Ce vocabulaire visuel sera appliqué aux
+pages Accueil, À propos et Galerie de CONCAM, avec la prudence nécessaire sur les connexions mobiles
+(chapitre 5.7).
+2.4. Synthèse : principes design retenus pour CONCAM
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 5
+Pattern observé Site source Application au site CONCAM
+Navigation par catégories illustrée moo.com
+Mega-menu « Services » montrant les 7 familles avec
+vignettes
+Grilles de catégories en vignettes moo.com Page Services en grille de 7 cartes cliquables
+Fiches produit exhaustives (options,
+usages)
+moo.com
+68 fiches de sous-services avec description, options, galerie
+et devis
+Espaces inspiration et gabarits moo.com Galerie de réalisations filtrable par famille
+Heroes pleine page photo ou vidéo tesla.com Hero d'accueil en vidéo de fond avec titre et CTA
+Parallaxe au défilement tesla.com Sections d'accueil et d'à propos en parallaxe multi-couches
+Densité de texte minimale, typographie
+XXL
+tesla.com Titres courts et centrés, une phrase par section
+Binôme de CTA par section tesla.com
+« Demander un devis » + « Nous contacter » sur chaque
+section clé
+Header épuré, menu en panneau plein
+écran
+tesla.com Header sticky à 5 entrées + CTA, menu mobile plein écran
+Fond clair aéré, visuels au premier plan moo.com
+Fonds blancs et gris perle, blocs rouges CONCAM en
+accents
+Tableau 2 : Correspondance entre patterns de référence et spécifications CONCAM
+Deux garde-fous complètent ces principes. D'une part, la performance : les effets cinématiques sont désactivés
+automatiquement sur connexion lente et pour les visiteurs qui demandent une réduction d'animations ; les
+budgets de performance du chapitre 7.7 sont contractuels. D'autre part, la lisibilité : les effets servent le message
+de l'agence et jamais l'inverse ; aucun effet ne peut masquer un contenu, casser le défilement natif ou pénaliser le
+référencement.
+3. Identité visuelle du site
+3.1. Couleurs officielles CONCAM
+Le site reste strictement fidèle à l'univers chromatique des affiches officielles de l'agence : le rouge comme
+couleur de marque et d'action, le blanc comme couleur de fond dominante, l'anthracite pour les textes et un gris
+perle pour les fonds alternés. Les valeurs ci-dessous sont mesurées sur les visuels fournis ; elles seront validées
+sur les fichiers sources de la charte (AI ou PDF de marque) au démarrage du projet, puis verrouillées dans les
+variables de style du code.
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 6
+Token Valeur indicative Usage sur le site
+rouge-concam #B01E23 Boutons principaux, titres clés, liens actifs, formes décoratives
+rouge-fonce #7A1A1E États survol et actifs, dégradés discrets, bordures fortes
+blanc #FFFFFF Fonds de page, cartes produits, textes sur fond rouge
+anthracite #1A1A1A Textes courants, titres sur fond clair, footer
+gris-perle #F4F3F3 Fonds de sections alternées, cartes secondaires
+blanc-70 blanc à 70 % d'opacité Sur-titres et libellés secondaires sur photos
+Tableau 3 : Palette de couleurs du site (à valider sur fichiers sources)
+Règle d'or chromatique : jamais plus d'un tiers d'une section visible en rouge plein, afin que la marque reste
+élégante et non criarde. Les contrastes texte/fond respectent le niveau AA du WCAG 2.1 : blanc sur
+rouge-concam et anthracite sur blanc atteignent ce niveau ; les textes gris ne sont jamais utilisés sous 4,5:1 de
+contraste.
+3.2. Motifs graphiques officiels et règles d'intégration
+Les affiches de l'agence composent un vocabulaire graphique reconnaissable que le site doit reprendre avec
+élégance et retenue. Chaque motif ci-dessous est fourni au prestataire en version vectorielle ou haute résolution,
+avec sa règle d'usage : un motif décoratif ne doit jamais porter du texte, jamais gêner la lecture, et se limite à
+deux zones décorées par écran.
+Motif Description source Usage autorisé sur le site
+Ampoule géométrique
+Logo : ampoule dessinée en triangles
+épars rouges
+Favicon, filigrane de fond à 3-8 % d'opacité,
+séparateurs de sections
+Nuée de triangles
+Fragments triangulaires éclatant autour
+du logo
+Transitions décoratives entre sections, coins de
+cartes
+Formes courbes rouges
+Grandes courbes pleines tronquées aux
+coins des affiches
+Blocs d'arrière-plan des heroes et des bannières
+CTA
+Badges à coins arrondis
+Étiquettes blanches arrondies (« NOS
+SERVICES »)
+Badges de titres de section, étiquettes de
+catégories
+Barre rouge pleine
+largeur
+Bandes rouges en pied de chaque affiche Bandes d'appels à l'action et pied de page
+Grille de points Petits points alignés en grille régulière Texture légère derrière les photos produits
+Photo produit stylisée
+Produits sur fond rouge ou blanc, ombre
+douce
+Style photographique imposé de la galerie et des
+fiches
+Tableau 4 : Motifs graphiques officiels et leurs règles d'usage
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 7
+3.3. Typographies
+Le site utilise une famille sans-serif géométrique et moderne pour les titres (polices libres de type Inter ou
+Montserrat), cohérente avec le caractère affirmé des affiches, et une seconde graisse de la même famille pour le
+corps de texte afin de garantir la lisibilité sur mobile. La taille des titres suit une échelle fluide (fonction CSS
+clamp) : environ 56 pixels pour le titre d'accueil sur grand écran, redescendant à 34 pixels sur téléphone. Aucune
+police sous licence payante ne peut être imposée sans acquittement validé par le commanditaire ; les polices sont
+auto-hébergées pour éviter les requêtes tierces et respecter la confidentialité des visiteurs.
+3.4. Photographie, vidéos et iconographie
+La direction photo suit le style des affiches : produits et réalisations mis en scène sur fonds rouge ou blanc,
+lumière franche, ombre douce, et présence discrète du rouge dans chaque image pour lier l'ensemble. Les vidéos
+sont courtes (moins de 20 secondes), muettes, en boucle, encodées en MP4 H.264 avec une image de poster, et
+ne se chargent qu'à l'entrée dans la zone visible. L'iconographie utilise une série unique d'icônes filaires, trait 1,5
+pixel, encre anthracite ou rouge, cohérente avec le trait fin des motifs. Le favicon reprend l'ampoule
+géométrique simplifiée sur fond rouge.
+4. Architecture d'information et arborescence
+4.1. Vue d'ensemble
+L'arborescence est volontairement courte : aucune page utile n'est à plus de trois clics de l'accueil. Les cinq
+entrées du menu (À propos, Services, Galerie, Contact et les mentions légales) sont complétées par les pages de
+détail des services, qui forment le cœur du site : une page par famille de services, puis une fiche par sous-service.
+La figure ci-dessous présente cette organisation.
+Figure 1 : Arborescence du site public CONCAM
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 8
+4.2. Navigation principale et pied de page
+L'en-tête, fixe au défilement, contient le logo à gauche, les quatre entrées principales, puis un bouton plein rouge
+« Demander un devis » qui ouvre la page Contact pré-remplie. L'entrée Services ouvre un mega-menu illustré :
+sept colonnes ou blocs, un par famille, chacun avec vignette, nom et trois exemples de sous-services. Sur mobile,
+le menu s'ouvre en panneau plein écran comme chez Tesla, avec les mêmes entrées et le même CTA. Le pied de
+page reprend la barre rouge pleine largeur des affiches et propose quatre colonnes : services, informations
+pratiques (adresse, téléphones, horaires), liens rapides et réseaux sociaux, plus le copyright légal.
+4.3. Politique d'URL
+Page URL type Indexation
+Accueil / Oui
+À propos /a-propos Oui
+Services (index des 7 familles) /services Oui
+Page famille /services/[slug-famille] (ex. /services/objets-publicitaires) Oui
+Fiche sous-service /services/[slug-famille]/[slug-sous-service] Oui
+Galerie /galerie (filtres en paramètres d'URL) Oui
+Contact /contact Oui
+Mentions légales et politique de
+confidentialité
+/mentions-legales Oui
+Page 404 personnalisée /404 Non
+Tableau 5 : Schéma d'URL du site public
+5. Spécifications fonctionnelles du site public
+5.1. Page d'accueil
+La page d'accueil applique la grammaire visuelle de tesla.com : une succession de sections pleine page à
+dominante visuelle, reliées par des effets de parallaxe discrets, avec un texte réduit et un binôme de boutons
+d'action par section. L'ordre des sections est le suivant.
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 9
+Section Contenu Médias et effets
+S1. Hero
+Titre « CONCAM » + devise « Pour une
+communication bien orchestrée » + binôme de CTA
+(devis / nos services)
+Vidéo de fond muette en boucle ou photo
+pleine page, parallaxe multi-couches, badge
+triangulaire animé
+S2. Chiffres clés
+2010 : création - 7 familles - 68 sous-services -
+magazine Réussite
+Compteurs animés au scroll sur carte
+blanche
+S3. Familles de
+services
+Grille des 7 familles avec vignette, nom et 3
+exemples
+Cartes avec zoom doux au survol, mega-lien
+vers chaque famille
+S4. Deux pôles
+Création et Design / Marquage et Impression,
+présentés en deux blocs
+Photos sur fond rouge et blanc, reveal au
+scroll
+S5. Réalisations Carrousel de 6 à 8 images de la galerie avec légende
+Carrousel auto-arrêté au survol, effet de
+profondeur
+S6. Magazine
+Réussite
+Bandeau éditorial : histoire, vocation, appel à lire le
+magazine
+Photo de couverture, fond rouge plein, lien
+vers À propos
+S7. Confiance
+Noms ou logos de clients et partenaires (avec
+accord écrit)
+Bande défilante discrète
+S8. Contact final
+Reprise des coordonnées + grand CTA « Demander
+un devis »
+Barre rouge pleine largeur, motif de points
+Tableau 6 : Sections de la page d'accueil, de haut en bas
+5.2. Page À propos
+Cette page raconte l'agence avec le même soin visuel : un hero photographique en parallaxe portant la devise
+officielle, puis un récit en trois temps. Premier temps, l'histoire : création en 2010, lancement du magazine «
+Réussite » en octobre 2016 comme journal de l'entreprenariat, présence remarquée en mars 2025 au programme
+Ellever d'Ecobank ; le tout en frise chronologique animée. Deuxième temps, l'organisation : mot de la directrice
+générale Mme Camara Kadiatou Conté avec portrait, présentation de l'équipe et des métiers internes
+(conception, impression, marquage, événementiel). Troisième temps, la vocation éditoriale : bloc dédié au
+magazine, à sa ligne de promotion de l'excellence et du leadership des Guinéens, avec citations officielles et lien
+vers la page du magazine. Les valeurs affichées sur les supports officiels (qualité premium, personnalisation
+soignée, image de marque renforcée) scandent la page en trois cartes finales.
+5.3. Pages Services (cœur du site)
+La page index présente les sept familles en grille de cartes illustrées, chacune avec son nombre de sous-services
+et sa description courte, dans l'esprit des grilles de catégories de moo.com. Chaque page famille ouvre sur une
+bannière photo, un texte d'introduction rédigé, puis la liste complète des sous-services de la famille en fiches :
+douze sous-services pour les objets publicitaires, dix pour la décoration numérique, neuf pour le salon et
+l'événementiel, onze pour les présentoirs et affichage, treize pour la signalétique d'entreprise, dix pour
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 10
+l'impression papier et trois pour la presse et médias, soit soixante-huit fiches au total.
+Chaque fiche de sous-service contient, en contenu éditable depuis le tableau de bord : le nom exact du
+sous-service tel que recensé dans le dossier ; une description de trois à cinq phrases rédigée à partir des supports
+officiels ; les options et déclinaisons connues (tailles S à 3XL et coloris pour les textiles, capacités de 8 à 64 Go
+pour les clés USB, finitions pour les imprimés) ; une galerie d'images liée ; les usages recommandés (entreprises,
+événements, formations, cadeaux, fidélisation) ; et un bloc d'action fixe avec « Demander un devis pour ce
+service » (ouvre le formulaire de contact avec le service pré-sélectionné), un bouton d'appel téléphonique et un
+lien WhatsApp. Des liens croisés « services associés » relient les fiches entre elles, et chaque famille est
+rattachée à son pôle (Création et Design ou Marquage et Impression) tel que présenté dans les visuels officiels.
+5.4. Page Galerie
+La galerie est une grille masonry d'images et de vidéos, filtrable par famille de services et par type de média,
+avec des filtres présentés sous forme de badges blancs à coins arrondis rappelant les étiquettes des affiches. Le
+clic sur un visuel ouvre une visionneuse plein écran (lightbox) avec légende, navigation clavier et flèches, et
+bouton « demander un service similaire » qui renvoie vers le contact pré-rempli. Les vidéos se lisent dans la
+visionneuse à la demande, jamais en chargement automatique hors hero. La page affiche un compteur de
+réalisations et un appel à proposer son projet. L'ensemble est paginé ou en défilement inférieur avec chargement
+progressif, au choix du prestataire, mais sans dégradation du score de performance.
+5.5. Page Contact
+La page Contact combine un formulaire structuré et toutes les voies de contact directes. Le formulaire demande :
+nom complet, organisation, courriel, téléphone, famille de service souhaitée (menu déroulant des sept familles,
+pré-remplissable depuis les fiches), sujet et message ; une pièce jointe facultative (image ou PDF, 10 Mo
+maximum) est acceptée. Après validation, le visiteur reçoit un écran de confirmation clair et un accusé de
+réception par courriel ; le message est enregistré dans la messagerie du tableau de bord et notifie l'agence. La
+colonne droite affiche les coordonnées officielles (adresse à 50 m de la Pharmacie Manquepas, Kaloum ; les
+trois numéros téléphoniques +224 622 85 70 35, +224 620 42 87 29 et +224 628 20 98 66 ; les courriels
+agenceconcam@gmail.com et agenceconcam2@gmail.com), les horaires publiés (du lundi au jeudi 08h00-13h00
+et 14h00-17h00, vendredi 08h00-13h00 et 14h00-16h00), les liens Facebook et un plan d'accès intégré. Tous ces
+éléments proviennent de la page contact administrable (chapitre 6.4).
+5.6. Éléments transverses
+Le site est intégralement responsive : trois points de rupture au minimum (mobile jusqu'à 640 pixels, tablette,
+grand écran), grilles qui passent à une colonne, tableaux et carrousels adaptés au tactile, et aucune saccade
+horizontale. L'accessibilité suit le WCAG 2.1 niveau AA : contrastes vérifiés, navigation clavier complète,
+libellés de formulaires explicites, textes alternatifs sur toutes les images, respect de prefers-reduced-motion pour
+désactiver parallaxe et animations. Un bandeau de consentement gère les traceurs d'audience ; aucune donnée
+personnelle n'est transmise à des tiers sans consentement. Une page 404 personnalisée sur le thème du motif
+triangulaire renvoie vers l'accueil et les services.
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 11
+5.7. Effets et animations (exigence design forte)
+Le niveau d'exigence visuelle du commanditaire impose : des effets de parallaxe sur les heroes et les sections clés
+(arrière-plan défilant à une vitesse inférieure au premier plan) ; des révélations au scroll par fondu et translation
+douce (intersections d'observation, une seule fois par élément) ; des carrousels fluides avec arrêt au survol ; des
+zooms photographiques doux au survol des cartes ; des compteurs animés ; et des transitions de pages
+instantanées sans flash. Toutes les animations sont bornées à 60 images par seconde, reposent sur des propriétés
+composées (transform et opacité) pour préserver la fluidité, et se désactivent automatiquement sous
+prefers-reduced-motion ou connexion lente détectée. Les vidéos de fond ne s'autoplay qu'en silence, avec poster
+et bouton de pause visible.
+5.8. Points d'insertion d'images et de vidéos
+Le commanditaire souhaite un site très visuel : les emplacements médias sont donc contractualisés dès le design
+et tous administrables. Le tableau suivant fixe les emplacements, formats et ratios attendus ; chaque
+emplacement est alimenté depuis la médiathèque du tableau de bord, avec texte alternatif obligatoire.
+Emplacement Type Format et ratio
+Quantité
+indicative
+Hero accueil
+Vidéo ou image pleine
+page
+16:9, 1920 px de large, poster
+fourni
+1 à 3 rotatives
+Heroes de pages (À propos,
+Services, Galerie, Contact)
+Image pleine largeur 21:9, 1920 px 4
+Cartes des 7 familles Image 4:3, 800 px 7
+Fiches sous-services Images 4:3 ou 1:1, 800 px 2 à 3 par fiche
+Galerie Images et vidéos
+natifs, redimensionnés par le
+back-office
+50 à 200 au
+lancement
+Bandeau magazine Réussite Image (couverture) 3:4, 600 px 1 à 2
+Frise À propos Images 1:1, 600 px 3 à 5
+Tableau 7 : Points d'insertion de médias et formats attendus
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 12
+6. Spécifications fonctionnelles du tableau de bord
+6.1. Principes généraux
+Le tableau de bord est accessible à l'adresse /admin du même domaine, protégé par authentification, et utilisable
+aussi bien sur ordinateur que sur téléphone : l'équipe CONCAM doit pouvoir publier une réalisation depuis son
+mobile. Deux rôles suffisent au lancement : administrateur (accès complet, gestion des utilisateurs) et éditeur
+(gestion des contenus sans les utilisateurs ni les paramètres techniques). Toute action d'écriture est consignée
+dans le journal d'audit avec l'auteur et l'horodatage. L'interface, simple et sobre, reprend la charte rouge et blanc
+et se présente en liste latérale de modules avec fil d'ariane.
+6.2. Modules attendus
+Module Fonctions détaillées
+1. Connexion et sécurité
+Connexion par courriel et mot de passe (Argon2id), session expirant après inactivité,
+récupération de mot de passe par courriel, gestion des utilisateurs et rôles (admin)
+2. Vue d'ensemble
+Messages reçus (nouveaux/total), contenus publiés, derniers médias ajoutés, raccourcis
+d'actions courantes
+3. Services
+Créer/modifier/supprimer familles et sous-services ; champs : nom, slug, description,
+position, famille parente, image ; publier/dépublier ; réordonner par glisser-déposer ;
+prévisualisation avant publication
+4. Galerie
+Créer des albums, téléverser plusieurs images à la fois, légendes et textes alternatifs,
+rattacher à une famille, ordre d'affichage, publier/dépublier, conversion automatique de
+format
+5. Page contact
+Modifier adresse, téléphones, courriels, horaires, plan d'accès, liens de réseaux sociaux ; le
+site se met à jour immédiatement
+6. Contenus éditoriaux
+Modifier titres, sous-titres, textes et médias des sections d'accueil et d'À propos ; hero
+vidéo ou image au choix ; sauvegarde avec aperçu
+7. Messagerie
+Boîte de réception des demandes : liste filtrable par statut (nouveau, lu, traité, archivé),
+lecture, réponse par courriel, ajout de notes internes, export CSV
+8. Médiathèque
+Centre unique d'images et vidéos : téléversement par glisser-déposer, recherche,
+renommage, texte alternatif, suppression protégée si le média est utilisé
+9. Journal d'audit Historique horodaté des modifications par utilisateur, filtrable par entité et par date
+Tableau 8 : Les neuf modules du tableau de bord
+6.3. Cycle de vie éditorial
+Tout contenu suit le cycle brouillon puis publié : l'éditeur prépare une fiche ou un album en brouillon, le
+prévisualise dans l'apparence exacte du site public, puis publie ; la dépublication rend le contenu invisible sans
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 13
+suppression. La suppression d'un contenu publié demande une confirmation explicite et est refusée si le contenu
+est référencé ailleurs (média utilisé par une fiche, famille contenant des sous-services). Aucune intervention
+technique n'est nécessaire pour ces opérations : l'objectif d'autonomie totale de l'équipe est contractuel.
+6.4. Notifications
+Chaque nouveau message de contact déclenche une notification par courriel vers l'adresse officielle de l'agence,
+avec expéditeur, service demandé et lien direct vers le message dans le tableau de bord. Les échecs d'envoi sont
+journalisés et le message reste consultable dans la messagerie quelle que soit la réussite du courriel : la base de
+données est la source de vérité, le courriel un simple moyen d'alerte.
+7. Architecture technique full stack
+7.1. Vue d'ensemble
+L'architecture retenue est entièrement serverless et sans serveur à administrer : le site et le tableau de bord sont
+un même projet Next.js déployé sur Vercel, les fonctions API s'exécutent à la demande, la base de données
+PostgreSQL est hébergée sur Neon et les médias sur un stockage d'objets avec réseau de diffusion. Cette
+organisation réduit les coûts d'exploitation au lancement, monte automatiquement en charge et élimine les
+risques de maintenance système. La figure ci-dessous présente les couches et les flux.
+Figure 2 : Architecture technique serverless du projet
+7.2. Pile technologique
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 14
+Couche Technologie Rôle
+Frontend Next.js (App Router, React) + Tailwind CSS
+Rendu côté serveur des pages publiques,
+interface du tableau de bord
+Effets Framer Motion + CSS natif Parallaxe, révélations au scroll, transitions
+API
+Route Handlers Next.js déployés en fonctions
+serverless
+Endpoints publics et d'administration (REST,
+JSON)
+Base de données PostgreSQL sur Neon
+Données du site : services, galerie, messages,
+contenus
+Authentification Sessions signées (JWT httpOnly) + Argon2id Accès au tableau de bord, rôles
+Validation Zod (schémas partagés front et API) Contrôle de tous les champs entrants
+Médias
+Stockage d'objets avec CDN (type Vercel
+Blob)
+Images et vidéos du site et de la galerie
+Courriels Service transactionnel (type Resend) Accusés de réception et notifications internes
+Déploiement GitHub + intégration continue Vercel
+Environnements de développement, aperçu et
+production
+Tableau 9 : Pile technologique du projet
+7.3. Base de données PostgreSQL sur Neon
+La base est créée sur Neon avec deux branches : une branche de développement réinitialisable et la branche de
+production. Le schéma est géré par migrations versionnées dans le dépôt de code. Le modèle de données
+ci-dessous couvre l'intégralité des besoins fonctionnels ; les identifiants sont des UUID, chaque table porte des
+horodatages de création et de mise à jour, et toutes les suppressions sont logiques (marquage) ou contrôlées par
+règles de référence.
+Table Champs principaux Rôle
+users
+email unique, hachage de mot de passe, nom, rôle
+(admin/éditeur), actif
+Comptes du tableau de bord
+famille_service
+slug unique, nom, pôle, position, résumé, description longue,
+média de couverture, publié
+Les 7 familles de services
+sous_service
+famille (référence), slug, nom, description, options, position,
+publié
+Les 68 fiches de sous-services
+media
+type (image/vidéo), URL, clé de stockage, texte alternatif,
+dimensions, poids
+Médiathèque centrale
+album_galerie slug, nom, famille associée (facultatif), position, publié Organisation de la galerie
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 15
+Table Champs principaux Rôle
+item_galerie
+album (facultatif), média (référence), titre, légende, position,
+publié
+Visuels de la galerie
+message_contact
+nom, organisation, courriel, téléphone, famille de service,
+sujet, corps, pièce jointe, statut
+Demandes reçues via le site
+page
+slug unique, titre, textes de hero, contenu structuré (JSON),
+média, publié
+Contenus d'accueil, À propos,
+mentions
+parametre_site clé unique, valeur (JSON)
+Coordonnées, horaires, réseaux
+sociaux
+journal_audit utilisateur, action, entité, identité d'entité, détails, horodatage Traçabilité des modifications
+Tableau 10 : Modèle de données PostgreSQL (hébergement Neon)
+7.4. API serverless : endpoints
+Méthode Route Accès Fonction
+GET /api/services Public
+Familles et
+sous-services publiés
+GET /api/services/[slug] Public
+Détail d'une famille et
+de ses fiches
+GET /api/galerie Public Albums, items et filtres
+GET /api/pages/[slug] Public
+Contenus éditoriaux
+publiés
+GET /api/parametres Public
+Coordonnées et
+horaires officiels
+POST /api/contact Public
+Création d'un message
++ notification
+POST /api/admin/connexion Public
+Ouverture de session
+administrateur
+GET / POST / PATCH /
+DELETE
+/api/admin/familles, /api/admin/sous-services Admin
+Gestion complète des
+services
+GET / POST / PATCH /
+DELETE
+/api/admin/galerie, /api/admin/albums Admin Gestion de la galerie
+PATCH /api/admin/pages/[slug] Admin
+Édition des contenus
+éditoriaux
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 16
+Méthode Route Accès Fonction
+GET / PATCH
+/api/admin/messages,
+/api/admin/messages/[id]
+Admin Messagerie et statuts
+POST /api/admin/medias Admin
+Téléversement vers le
+stockage d'objets
+GET /api/admin/journal Admin
+Consultation du journal
+d'audit
+Tableau 11 : Endpoints de l'API serverless
+7.5. Médias et stockage
+Les images et vidéos sont téléversées depuis le tableau de bord vers le stockage d'objets par lien signé, jamais
+stockées dans la base de données (seules leurs références le sont). Les images sont automatiquement converties et
+servies en WebP ou AVIF via le réseau de diffusion, avec déclinaisons de taille selon l'emplacement (chapitre
+5.8). Les vidéos sont limitées à 100 Mo au téléversement et servies avec poster et lecture à la demande. La
+suppression d'un média utilisé est bloquée avec message explicite.
+7.6. Sécurité
+1. HTTPS obligatoire sur tous les environnements, redirection permanente depuis HTTP.
+2. Mots de passe hachés avec Argon2id, politique de longueur minimale de 12 caractères.
+3. Sessions par cookie httpOnly signé, expiration après 8 heures d'inactivité.
+4. Validation systématique des entrées API avec Zod, réponses d'erreur sans fuite d'information.
+5. Limitation de débit sur /api/contact et la connexion (anti-pourriel et anti-force brut).
+6. Contrôle du type, de la taille et du contenu des fichiers téléversés.
+7. Secrets et clés uniquement en variables d'environnement chiffrées, jamais dans le code.
+8. Sauvegardes Neon avec récupération à un point dans le temps (PITR) activée.
+9. En-têtes de sécurité HTTP (CSP, X-Frame-Options, Referrer-Policy) configurés.
+10. Conformité à la protection des données : consentement des traceurs, droit d'accès et de suppression des
+messages.
+7.7. Performance
+Les budgets suivants sont mesurés en conditions réelles (4G, terminal milieu de gamme) et vérifiés à la recette :
+plus grand élément peint (LCP) inférieur ou égal à 2,5 secondes sur l'accueil ; interaction suivante peinte (INP)
+inférieure ou égal à 200 millisecondes ; décalage cumulé de mise en page (CLS) inférieur ou égal à 0,1 ; score
+d'accessibilité et de performance Lighthouse supérieur ou égal à 90 sur les cinq pages principales. Les moyens
+imposés : images optimisées à la volée, vidéos différées, polices auto-hébergées avec préchargement, rendu côté
+serveur avec régénération incrémentale des pages publiques, et mise en cache des requêtes de lecture.
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 17
+7.8. Référencement naturel (SEO)
+Chaque page porte des balises de titre et de description uniques rédigées avec les mots-clés métier de l'agence
+(imprimerie, objets publicitaires, signalétique, Conakry), des données Open Graph pour les partages sociaux, un
+plan de site XML généré automatiquement et un fichier robots.txt. Les pages services sont rendues côté serveur
+pour une indexation complète. Des données structurées de type LocalBusiness publient le nom, l'adresse de
+Manquepas, les téléphones et les horaires dans un format reconnu par les moteurs. Les URLs suivent le schéma
+du tableau 5, stables et redirigées en cas de changement.
+7.9. Hébergement, environnements et domaine
+Le déploiement est continu : chaque branche Git ouvre un environnement d'aperçu protectionné, la branche
+principale alimente la production. Neon fournit les branches de base de données correspondantes. Le domaine
+officiel de l'agence (concam.com) est raccordé à la production avec certificat automatique ; les coordonnées
+DNS sont à fournir par CONCAM. La mise en ligne comprend la configuration des enregistrements, la
+vérification du certificat, la création du premier compte administrateur et le changement du mot de passe
+provisoire.
+8. Contenus et données à préparer
+8.1. Inventaire éditorial
+Le dossier de présentation de décembre 2026 fournit déjà les textes de base : fiche d'identité, positionnement,
+description des sept familles, catalogue des soixante-huit sous-services, volet presse et coordonnées. Le
+prestataire rédige à partir de cette base les textes définitifs du site (introduction des pages, descriptions courtes
+des familles, textes des sections d'accueil) et les soumet à validation écrite de l'agence avant intégration. Les neuf
+visuels officiels fournissent une première banque d'images produits utilisable au lancement, à compléter par les
+photographies réelles des réalisations.
+Livrable de contenu Quantité Fournisseur Format attendu
+Textes des pages (accueil, à propos,
+services, contact)
+1 jeu
+complet
+Prestataire, validé par
+CONCAM
+Document texte
+Descriptions des 68 sous-services 68 Prestataire à partir du dossier
+Tableur ou interface
+d'admin
+Photos de réalisations
+50 minimum
+au lancement
+CONCAM
+JPG/PNG, 1600 px
+minimum
+Vidéo(s) du hero et de la galerie 1 à 3
+CONCAM (ou tournage dédié
+en option)
+MP4 H.264, moins
+de 20 s
+Logo et motifs en vectoriel 1 jeu
+CONCAM ou fichier source de
+la charte
+SVG/PDF/AI
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 18
+Livrable de contenu Quantité Fournisseur Format attendu
+Couvertures du magazine Réussite 2 à 4 CONCAM JPG/PDF
+Tableau 12 : Inventaire des contenus à produire avant la mise en ligne
+8.2. Plan de chargement des contenus
+Les contenus sont chargés par le prestataire dans le tableau de bord avant la recette, en passant exclusivement par
+l'interface d'administration : cette règle permet de vérifier en conditions réelles que l'équipe pourra assurer seule
+les mises à jour. Un jeu de données de démonstration réaliste est chargé sur l'environnement d'aperçu dès la fin
+du développement du back-office, pour que les validations de contenu puissent commencer sans attendre
+l'ensemble des photographies définitives.
+9. Planning de réalisation et jalons
+Le planning indicatif couvre dix semaines à compter de la notification du marché, avec des phases partiellement
+parallèles. Les durées supposent une disponibilité du commanditaire pour les validations à chaque jalon ; tout
+retard de validation décale d'autant les livraisons suivantes.
+Phase Durée Activités principales Livrable de fin de phase
+P0. Cadrage 1 semaine
+Atelier de lancement, validation de la charte
+source, collecte des médias initiaux
+Dossier de cadrage signé,
+charte verrouillée
+P1. Design UI 2 semaines
+Maquettes des 5 pages principales + fiche service
++ back-office, validation du commanditaire
+Maquettes validées (desktop et
+mobile)
+P2. Site public
+4 semaines
+(P1 à P3
+partiel)
+Intégration front, effets et parallaxe, responsive,
+SEO technique
+Site public complet sur
+environnement d'aperçu
+P3. Back-office
+et API
+4 semaines
+(P2 à P4
+partiel)
+Migrations Neon, endpoints, modules
+d'administration, sécurité
+Tableau de bord complet avec
+données de démonstration
+P4. Contenus
+2 semaines
+(P4 à P6)
+Rédaction définitive, chargement via l'interface,
+relectures
+Contenus complets validés
+P5. Recette 1 semaine
+Tests croisés, vérification des budgets de
+performance et de sécurité, corrections
+PV de recette signé
+P6. Mise en
+ligne
+1 semaine
+Bascule en production, domaine, formation de
+l'équipe, livraison finale
+Site en ligne, documentation et
+formation livrées
+Tableau 13 : Phases, durées et livrables (planning indicatif)
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 19
+Trois jalons de validation formels ponctuent le projet : l'approbation des maquettes (fin P1), sans laquelle le
+développement n'est pas lancé ; l'acceptation du site public en aperçu (fin P2) ; et le procès-verbal de recette (fin
+P5) qui autorise la mise en production. Une réunion hebdomadaire de suivi avec démonstration d'avancement est
+organisée tout au long du projet.
+10. Recette, livrables et exploitation
+10.1. Critères de recette
+Domaine Critères d'acceptation
+Site public
+Les 5 pages principales et toutes les familles et fiches de sous-services s'affichent
+conformément aux maquettes validées, sur mobile, tablette et ordinateur
+Effets
+Parallaxe, révélations au scroll et carrousels fonctionnent à 60 images par seconde et se
+désactivent avec prefers-reduced-motion
+Tableau de bord
+Chacun des 9 modules exécute ses fonctions ; un éditeur publie une fiche et un album de bout
+en bout sans assistance
+Messagerie
+Un message envoyé depuis le site apparaît dans la boîte de réception avec notification courriel,
+puis est marqué traité
+Données
+La base Neon porte les 7 familles et 68 sous-services ; la branche de développement est isolée
+de la production
+Performance Budgets LCP, INP, CLS et scores Lighthouse du chapitre 7.7 mesurés et atteints sur les 5 pages
+Sécurité
+Les 10 exigences du chapitre 7.6 vérifiées, y compris limitation de débit et contrôle des
+téléversements
+SEO
+Balises, plan de site, robots.txt et données structurées LocalBusiness vérifiés sur toutes les
+pages
+Tableau 14 : Critères de recette contractuels
+10.2. Livrables finaux
+À la fin du projet, le prestataire remet : le code source complet du site et du tableau de bord, versionné dans le
+dépôt Git de CONCAM ; les migrations de base de données ; les maquettes sources ; la documentation technique
+(architecture, environnements, procédure de déploiement et de retour arrière) ; le guide d'utilisation du tableau
+de bord en français, illustré, adapté à l'équipe de l'agence ; et une session de formation d'au moins deux heures,
+enregistrée, couvrant services, galerie, contenus et messagerie.
+10.3. Maintenance et évolutions prévues
+Une période de garantie de trois mois après la mise en ligne couvre la correction des anomalies à la charge du
+prestataire. Au-delà, un contrat de maintenance est proposé : mises à jour de sécurité des dépendances,
+CONCAM - Cahier des charges du site web
+Agence CONCAM - Kaloum, Conakry 20
+supervision des sauvegardes Neon, ajustements mineurs de contenu et rapport trimestriel d'exploitation. Les
+évolutions déjà identifiées pour les versions suivantes sont : l'espace de suivi des demandes de devis par le client,
+la version anglaise du site, le journal en ligne du magazine « Réussite » intégré au site, et un module de
+tarification indicative par famille de services.
+10.4. Coûts d'exploitation et dépendances
+L'exploitation repose sur des services gérés dont les offres d'entrée, gratuites ou à faible coût, suffisent au
+lancement : hébergement Vercel pour le site et les fonctions API, Neon pour la base PostgreSQL avec
+sauvegardes, stockage d'objets pour les médias et service de courriels transactionnels. Les montants exacts
+dépendent du trafic et des volumes réels ; ils sont à confirmer sur les grilles tarifaires publiques de chaque
+fournisseur au jour du déploiement, et le choix de chaque offre est documenté dans la livraison. Les seules
+dépenses récurrentes incompressibles restent le nom de domaine et, au-delà d'un certain trafic ou volume de
+médias, le passage aux offres payantes des services gérés.
+Composant Service géré Remarque
+Site et API Vercel (offre gratuite puis professionnelle) Domaines, certificats et aperçus inclus
+Base de données Neon PostgreSQL Branches et sauvegardes PITR incluses
+Médias Stockage d'objets avec CDN
+Choix final au déploiement selon
+volumes
+Courriels Service transactionnel Quota gratuit suffisant au lancement
+Nom de domaine Registrar au choix de CONCAM À renouveler chaque année
+Tableau 15 : Dépendances d'exploitation du site
